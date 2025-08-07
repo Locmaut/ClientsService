@@ -1,0 +1,113 @@
+body {
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 36px;
+    margin: 50px 0 30px;
+    text-align: center;
+    text-shadow: 1px 1px #666;
+}
+a {
+    background-color: #FF5733;
+    border-radius: 5px;
+    color: #fff;
+    display: inline-block;
+    font-size: 24px;
+    margin: 20px;
+    padding: 20px 40px;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 1px 1px #666;
+    transition: all 0.3s ease-in-out;
+}
+a:hover {
+    background-color: #fff;
+    color: #FF5733;
+    text-shadow: none;
+}
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+a:hover {
+    animation: pulse 0.5s ease-in-out infinite;
+}
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+form {
+    margin: 0 auto;
+    width: 50%;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input[type="text"], input[type="email"], select, input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-top: 5px;
+}
+
+input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+button {
+    background-color: #008CBA;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    /*margin-top: 10px;*/
+}
+
+button:hover {
+    background-color: #006380;
+}
+/*HEADER START*/
+.lanCont{
+    margin: 0 auto 20px;
+    padding: 10px;
+    background:tan;
+}
+.lanEl{
+    float: left;
+    margin-right: 10px;
+    text-align: center;
+}
+.lanCont :last-child{ /* для последнего елемента*/
+    margin-right: 0;
+}
+/*HEADER END*/

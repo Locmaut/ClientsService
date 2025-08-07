@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ClientsUpdate</title>
+</head>
+<body>
+<div class="client">
+        <table>
+            <tr>
+                <th>Surname</th>
+                <th>Name</th>
+                <th>Patronymic</th>
+                <th>BirthDate</th>
+                <th>Gender</th>
+                <th>Email</th>
+            </tr>
+        </table>
+        <form action="updateClientForm" method="post">
+            <!--name - куда будут передаваться данные в методе обработчике-->
+            <input type="hidden" name="id" placeholder="Id" value="{{id}}">
+            <input type="text" name="surname" placeholder="Surname" value="{{surname}}">
+            <input type="text" name="name" placeholder="Name" value="{{name}}">
+            <input type="text" name="patronymic" placeholder="Patronymic" value="{{patronymic}}">
+            <input type="date" name="birthDate" value="{{birthDate}}" min="1945-01-01" max="2100-12-31">
+            <select name="gender" id="gender">
+                <option selected>{{gender}}</option>
+                <option value="NONE">NONE</option>
+                <option value="MALE">MALE</option>
+                <option value="FEMALE">FEMALE</option>
+            </select>
+            <input type="text" name="email" placeholder="Email" value="{{email}}">
+            <input type="submit" value="Update">
+        </form>
+
+
+</div>
+</body>
+</html>

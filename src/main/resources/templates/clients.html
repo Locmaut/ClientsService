@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"> <!--импорт тегом тимлифа !-->
+<head>
+    <title>Clients</title>
+    <!--<link rel="stylesheet" type="text/css" media="all"
+          href="/css/style.css" th:href="@{/css/style.css}"/>-->
+    <th:block th:insert="~{fragments/settingsHead::settingsHead}"></th:block>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>-->
+    <script type="text/javascript" src="/mustache.js"></script>
+    <script type="text/javascript" src="/js/clients.js"></script>
+  <!--  <script type="text/javascript" src="/jquery/clients.js"></script>-->
+</head>
+<body>
+<th:block th:insert="~{fragments/header::header}"></th:block>
+<h1>Создание клиента</h1>
+
+<form th:action="@{addClientForm}" method="post" id="clientForm">
+    <!--name - куда будут передаваться данные в методе обработчике-->
+    <!--Client-->
+    <label for="surname">Фамилия:</label>
+    <input type="text" id="surname" name="surname" placeholder="Surname"/><br>
+    <label for="name">Имя:</label>
+    <input type="text" id="name" name="name" placeholder="Name"/><br>
+    <label for="patronymic">Отчество:</label>
+    <input type="text" id="patronymic" name="patronymic" placeholder="Patronymic"/><br>
+    <label for="birthDate">Дата рождения:</label>
+    <input type="date" id="birthDate" name="birthDate" value="1999-03-22" min="1945-01-01" max="2100-12-31"/><br>
+    <label for="gender">Пол:</label>
+    <select name="gender" id="gender">
+        <th:block th:each="gender : ${T(com.example.clientsservice.models.Client.Gender).values()}">
+            <option th:value="${gender}" th:text="${gender}"></option>
+        </th:block>
+    </select><br>
+    <label for="email">Электронная почта:</label>
+    <input type="text" id="email" name="email" placeholder="Email"><br>
+
+    <!--Address-->
+    <label for="region">Регион:</label>
+    <input type="text" id="region" name="address.region" placeholder="Region"><br>
+
+    <label for="district">Район:</label>
+    <input type="text" id="district" name="address.district" placeholder="District"><br>
+
+    <label for="city">Город:</label>
+    <input type="text" id="city" name="address.city" placeholder="City"><br>
+    <label for="street">Улица:</label>
+    <input type="text" id="street" name="address.street" placeholder="Street"><br>
+    <label for="house">Дом:</label>
+    <input type="text" id="house" name="address.house" placeholder="House"><br>
+    <label for="apartment">Квартира:</label>
+    <input type="text" id="apartment" name="address.apartment" placeholder="Apartment"> <br>
+
+    <input type="submit" value="Сохранить" id="addClientSubmit">
+</form>
+<h1>Список клиентов</h1>
+<div id="clientsTableDiv">
+    <form>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Фамилия</th>
+                <th>Имя</th>
+                <th>Отчество</th>
+                <th>Дата рождения</th>
+                <th>Пол</th>
+                <th>E-mail</th>
+                <th>Адрес</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="client:${clients}">  <!--как форич !-->
+                <td th:utext="${client.id}"></td>
+                <td th:utext="${client.surname}"></td>
+                <td th:utext="${client.name}"></td>
+                <td th:utext="${client.patronymic}"></td>
+                <td th:utext="${client.birthDate}"></td>
+                <td th:utext="${client.gender}"></td>
+                <td th:utext="${client.email}"></td>
+                <td>
+                    <span th:utext="${client.address.region}"></span>
+                    <span th:utext="${client.address.district}"></span>
+                    <span th:utext="${client.address.city}"></span>
+                    <span th:utext="${client.address.street}"></span>
+                    <span th:utext="${client.address.house}"></span>
+                    <span th:utext="${client.address.apartment}"></span>
+                </td>
+                <td>
+                    <!-- <form th:action="@{openClientUpdateForm}" method="post">
+                     <input type="hidden" name="id" th:value="${client.id}">
+                      <input type="submit" value="&#8942;">
+                     </form>-->
+                    <!-- <button th:formaction="" type="submit">Просмотр</button>-->
+                    <button th:formaction="openClientUpdateForm" th:method="GET" type="submit" th:name="id"
+                            th:value="${client.id}">Изменить
+                    </button>
+                    <!-- <button th:formaction="" type="submit">Удалить</button>-->
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Client Update</title>
+    <th:block th:insert="~{fragments/settingsHead::settingsHead}"></th:block>
+
+</head>
+<body>
+<th:block th:insert="~{fragments/header::header}"></th:block>
+<h1>Изменение клиента</h1>
+<!--/*@thymesVar id="client" type="com.example.clientsservice.models.Client"*/-->
+<form th:action="@{clientUpdateForm}" method="post" th:object="${client}">
+    <!-- передаем клиента, в одном екземпляре формы!-->
+    <!--name - куда будут передаваться данные в методе обработчике
+    * обращение напрямую к client-->
+    <input type="hidden" name="id" th:value="*{id}">
+
+    <p><label>Фамилия: <input type="text" name="surname" placeholder="Surname" th:value="*{surname}"></label></p>
+    <p><label>Имя: <input type="text" name="name" placeholder="Name" th:value="*{name}"></label></p>
+    <p><label>Отчество: <input type="text" name="patronymic" placeholder="Patronymic" th:value="*{patronymic}"></label>
+    </p>
+    <p><label>Дата рождения: <input type="date" name="birthDate" min="1945-01-01" max="2100-12-31" th:value="*{birthDate}"></label></p>
+
+    <p><label>Пол:
+        <select name="gender" id="gender">
+            <th:block th:each="gender : ${client.gender.values()}">
+                <option th:value="${gender}" th:text="${gender}"
+                        th:selected="${gender == client.gender}"></option>
+            </th:block>
+        </select>
+    </label></p>
+
+    <p><label>E-mail: <input type="text" name="email" placeholder="Email" th:value="*{email}"></label></p>
+    <!-- Gender 1-->
+    <!--преобразование типа - ${T(com.example.clientsservice.models.Client.Gender).values()} -->
+    <!--<select name="gender" id="gender">
+        <option
+                th:each="gender : ${client.gender.values()}"
+                th:value="${gender}"
+                th:text="${gender}"
+                th:selected="${gender == client.gender}">
+        </option>
+    </select>-->
+    <!-- Gender 2-->
+    <input type="hidden" name="address.id" th:value="*{id}">
+
+    <p><label>Регион: <input type="text" name="address.region" placeholder="Region" th:value="*{address.region}"></label></p>
+    <p><label>Район: <input type="text" name="address.district" placeholder="District" th:value="*{address.district}"></label></p>
+    <p><label>Город: <input type="text" name="address.city" placeholder="City" th:value="*{address.city}"></label></p>
+    <p><label>Улица:<input type="text" name="address.street" placeholder="Street" th:value="*{address.street}"></label></p>
+    <p><label>Дом: <input type="text" name="address.house" placeholder="House" th:value="*{address.house}"></label></p>
+    <p><label>Квартира: <input type="text" name="address.apartment" placeholder="Apartment" th:value="*{address.apartment}"></label></p>
+    <input type="submit" value="Сохранить изменения">
+</form>
+
+</div>
+</body>
+</html>

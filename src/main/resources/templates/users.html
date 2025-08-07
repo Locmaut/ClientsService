@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta th:name="_csrf" th:content="${_csrf.token}"/>
+    <title>Users</title>
+    <th:block th:insert="~{fragments/settingsHead::settingsHead}"></th:block>
+    <script type="text/javascript" src="/js/users.js"></script>
+</head>
+<body>
+<th:block th:insert="~{fragments/header::header}"></th:block>
+<h1>Список пользователей</h1>
+<form id="usersForm">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Role</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!--/*@thymesVar id="user" type="com.example.clients.service.models.User"*/-->
+        <tr th:each="user:${users}">  <!--как форич !-->
+            <td th:utext="${user.id}"></td>
+            <td th:utext="${user.username}"></td>
+            <td th:utext="${user.email}"></td>
+
+            <!-- <td th:utext="${user.status}"></td>-->
+            <td>
+                <select name="status" class="status-select" th:data-user-id="${user.id}">
+                    <th:block th:each="status: ${user.status.values()}">
+                        <option th:value="${status}" th:text="${status}"
+                                th:selected="${status == user.status}"></option>
+                    </th:block>
+                </select>
+            </td>
+            <!--<td th:utext="${user.role}"></td>-->
+            <td>
+                <select name="role" class="role-select" th:data-user-id="${user.id}">
+                    <th:block th:each="role: ${user.role.values()}">
+                        <option th:value="${role}" th:text="${role}"
+                                th:selected="${role == user.role}"></option>
+                    </th:block>
+                </select>
+            </td>
+           <!-- <td>
+                <button id="UpdateUserSubmit" th:formaction="userUpdate" th:method="GET" th:name="id" type="submit" th:value="${user.id}">
+                    Изменить
+                </button>
+                &lt;!&ndash;<input type="submit" value="Изменить">&ndash;&gt;
+            </td>-->
+        </tr>
+        </tbody>
+    </table>
+</form>
+</body>
+</html>
